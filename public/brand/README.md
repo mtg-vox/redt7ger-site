@@ -15,6 +15,7 @@ Drop the following files in this folder. The site will pick them up automaticall
 | `do-something.jpg`   | Do Something single cover art, downloaded from the public Spotify release page | 640×640 public cover; replace with master when available |
 | `your-ex-gf.jpg`     | Your Ex GF single cover art, downloaded from the public Spotify release page | 640×640 public cover; replace with master when available |
 | `to-my-haters.jpg`   | To My Haters single cover art, downloaded from the public Spotify release page | 640×640 public cover; replace with master when available |
+| `in-your-town.jpg`   | In Your Town single cover art, downloaded from the public Spotify track embed (`3NyhLRMgC26cCukZj2N0LP`); image ID `ab67616d0000b2733eb36c7825e97d2c0a46e963` | 640×640 public cover; replace with master when available |
 
 Anything missing will render a clean fallback tile until you drop the file in.
 

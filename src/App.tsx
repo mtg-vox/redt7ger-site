@@ -34,6 +34,7 @@ const links = {
   doSomethingSpotify: 'https://open.spotify.com/album/1lfmuKcWdThBZ1kwtjaqFc',
   yourExGfSpotify: 'https://open.spotify.com/album/2gNIiHQYo72nDdCsu0iohc',
   toMyHatersSpotify: 'https://open.spotify.com/album/49PQdwbRYWhPZhkeRfP5Fi',
+  inYourTownSpotify: 'https://open.spotify.com/track/3NyhLRMgC26cCukZj2N0LP',
   apple: 'https://music.apple.com/us/artist/red-t7ger/1894961385',
   youtube: 'https://www.youtube.com/@Red_T7ger',
   youtubeMusic: 'https://music.youtube.com/channel/UC6fJRbXuBTF19kEia7L_L_A',
@@ -58,6 +59,7 @@ const brand = {
   doSomething: '/brand/do-something.jpg',
   yourExGf: '/brand/your-ex-gf.jpg',
   toMyHaters: '/brand/to-my-haters.jpg',
+  inYourTown: '/brand/in-your-town.jpg',
 }
 
 const platformLinks = [
@@ -110,10 +112,10 @@ const catalog = [
     href: links.neonLightsSpotify,
   },
   {
-    title: 'Dirty F7ck',
+    title: 'DIRTY F7CK',
     type: 'Single',
     year: '2026',
-    copy: 'Dark trap-rock pressure, heavy hooks, and the RED T7GER brand at full strength.',
+    copy: 'Serial killer crime drama with a sexy twist. Dark trap-rock with heavy hooks for when your girl is in her freak mode.',
     cover: brand.dirtyF7ck,
     href: links.dirtyF7ckSpotify,
   },
@@ -121,7 +123,7 @@ const catalog = [
     title: 'Magic Trick',
     type: 'Single',
     year: '2026',
-    copy: 'The first RED T7GER single: technical rap, rock aggression, and a hook built to hit fast.',
+    copy: 'The fury of rap rock aggression with high rock energy inspired by horror films and Vegas magic tricks.',
     cover: brand.magicTrick,
     href: links.magicTrick,
   },
@@ -129,7 +131,7 @@ const catalog = [
     title: 'Do Something',
     type: 'Single',
     year: '2026',
-    copy: 'Confrontational and direct — a catalog cut carried forward into the RED T7GER era.',
+    copy: "Smooth melodic yet hard classic Limp Bizkit type bounce to get your party going. Rock Rap energy when it's time to turn it up and DO SOMETHING!",
     cover: brand.doSomething,
     href: links.doSomethingSpotify,
   },
@@ -145,9 +147,17 @@ const catalog = [
     title: 'To My Haters',
     type: 'Single',
     year: '2025',
-    copy: 'A defiant answer record — pressure, spite, and momentum in equal measure.',
+    copy: 'If you have haters then you know. This is a punch in the mouth to all those haters out there.',
     cover: brand.toMyHaters,
     href: links.toMyHatersSpotify,
+  },
+  {
+    title: 'In Your Town',
+    type: 'Single',
+    year: '2025',
+    copy: 'Dark club banger to get your alt-culture underground party going. Light it up to this one.',
+    cover: brand.inYourTown,
+    href: links.inYourTownSpotify,
   },
 ]
 

@@ -23,7 +23,6 @@ import merchData from './merch.generated.json'
 
 const links = {
   spotify: 'https://open.spotify.com/artist/7hrPBz3dtDMzxZSujLTDSD',
-  ghostInThaSystem: 'https://music.redt7ger.com/GHOST_IN_THA_SYSTEM',
   ghostInThaSystemSpotify: 'https://open.spotify.com/track/0zhHM6nBanpaj0JMjUDsE7',
   ghostInThaSystemApple: 'https://music.apple.com/us/album/ghost-in-tha-system-single/6819790777',
   neonLightsSpotify: 'https://open.spotify.com/album/7LdxgXyUSKvnGORqeTipLj',
@@ -97,7 +96,7 @@ const featuredRelease = {
   year: 'October 16, 2026',
   copy: 'Dark rap-rock with hard guitars, underground hip-hop energy, and a digital edge. The latest RED T7GER single is out now.',
   cover: brand.ghostInThaSystem,
-  href: links.ghostInThaSystem,
+  href: links.ghostInThaSystemSpotify,
   spotifyHref: links.ghostInThaSystemSpotify,
   appleHref: links.ghostInThaSystemApple,
 }

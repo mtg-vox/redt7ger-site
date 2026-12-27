@@ -1,0 +1,44 @@
+.analytics-controls button {
+  border: 1px solid #b7aca4;
+  border-radius: 6px;
+  background: #221e1e;
+  color: #f7f1eb;
+  cursor: pointer;
+  font: inherit;
+  margin: 0 0.5rem 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+}
+
+.analytics-controls button:focus-visible,
+.analytics-controls a:focus-visible {
+  outline: 2px solid #f7f1eb;
+  outline-offset: 2px;
+}
+
+.analytics-prompt {
+  position: fixed;
+  z-index: 100;
+  inset: auto 1rem 1rem auto;
+  max-width: min(24rem, calc(100% - 2rem));
+  box-sizing: border-box;
+  padding: 1rem;
+  border: 1px solid #b7aca4;
+  border-radius: 8px;
+  background: #141111;
+  color: #f7f1eb;
+  font: 0.9375rem/1.5 system-ui, sans-serif;
+}
+
+.analytics-prompt p {
+  margin: 0 0 0.75rem;
+  color: inherit;
+}
+
+.analytics-prompt a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.analytics-prompt [role="status"] {
+  margin: 0;
+}

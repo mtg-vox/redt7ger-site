@@ -10,8 +10,10 @@
     <title>Privacy & Terms — RED T7GER</title>
     <meta
       name="description"
-      content="Privacy policy and terms of use for redt7ger.com — what data is collected via the contact form, who processes it, and how to request deletion."
+      content="Privacy policy and terms of use for redt7ger.com, including contact form data, optional analytics, and how to manage your preferences."
     />
+    <link rel="stylesheet" href="/analytics.css" />
+    <script defer src="/analytics.js"></script>
     <style>
       :root {
         color-scheme: dark;
@@ -140,19 +142,17 @@
     <main>
       <p class="eyebrow">Legal</p>
       <h1>Privacy & Terms</h1>
-      <p class="updated">Last updated: August 2026</p>
+      <p class="updated">Last updated: December 2026</p>
 
       <h2>Overview</h2>
       <p>
         This is the official website for <strong>RED T7GER</strong>
         (<code>redt7ger.com</code>), an artist brand operated by <strong>Totty Music</strong>.
-        It is a static artist site. It currently does not run ads, does not use analytics
-        or tracking pixels, and does not set marketing cookies. If any of this changes,
-        this policy will be updated before those technologies are added.
+        This site does not run ads or use advertising pixels or marketing cookies.
+        It uses Google Analytics only if you allow it.
       </p>
 
       <h2>What Information Is Collected</h2>
-      <p>The site collects information in two places only:</p>
       <ul>
         <li>
           <strong>Contact form.</strong> When you submit the form on this site, you
@@ -165,6 +165,11 @@
           <strong>Server logs.</strong> The hosting provider may log standard request data
           (IP address, user-agent, timestamp) for abuse prevention. RED T7GER does not
           access or process these logs for marketing purposes.
+        </li>
+        <li>
+          <strong>Optional analytics.</strong> If you allow analytics, Google processes
+          basic visit information as described below. Contact form submissions are not sent
+          to Google Analytics.
         </li>
       </ul>
 
@@ -195,17 +200,27 @@
         </li>
       </ul>
 
-      <h2>Analytics and Tracking</h2>
+      <h2 id="analytics">Analytics and Tracking</h2>
       <p>
-        This site currently uses no analytics software, tracking pixels, or advertising
-        attribution tools.
+        If you choose Allow analytics, Google Analytics 4 measures visits to the homepage
+        and artist history page, including page views, referring sites, browser and device
+        information, and the destination URLs of outbound links you click. We use this
+        information to understand site traffic and which streaming, merch, and other links
+        visitors use. The setup omits query strings and fragments from this site's page
+        URLs, sends only the referring site's origin, and does not track contact form
+        interactions or enable advertising personalization. Read
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses data from sites that use its services</a>.
       </p>
       <p>
-        In the future, privacy-respecting analytics (such as Cloudflare Web Analytics or
-        Google Analytics) may be added to understand organic search traffic and site
-        performance. If that happens, this policy will be updated to name the tool, describe
-        what is collected, and explain how to opt out.
+        Analytics is off until you allow it. You can change your choice at any time below.
+        Declining stops future analytics collection in this browser and clears this site's
+        analytics cookies.
       </p>
+      <div class="analytics-controls" data-analytics-settings hidden>
+        <p role="status"></p>
+        <button type="button" data-analytics-choice="granted">Allow analytics</button>
+        <button type="button" data-analytics-choice="denied">Decline analytics</button>
+      </div>
       <p>
         If advertising attribution pixels (such as the Meta Pixel) are ever added for
         campaigns that direct traffic to this site, this policy will be updated to describe
@@ -217,11 +232,11 @@
 
       <h2>Cookies</h2>
       <p>
-        This site currently does not set any cookies. If analytics or advertising
-        attribution tools are added in the future (see Analytics and Tracking above), a
-        notice will be displayed and this section will be updated to describe the cookies
-        used, their purpose, and duration. Third parties you click through to may set
-        their own cookies regardless.
+        If you allow analytics, Google Analytics sets first-party cookies named
+        <code>_ga</code> and <code>_ga_NFK5805491</code> to distinguish browsers and
+        maintain session state. These cookies can last up to 30 days. The site stores
+        your analytics choice in your browser's local storage so it can remember it across
+        visits. Third parties you click through to may set their own cookies regardless.
       </p>
 
       <h2>Children's Privacy</h2>

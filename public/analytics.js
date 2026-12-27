@@ -39,10 +39,10 @@
   }
 
   function applyPreference(choice) {
-    const allowed = choice === 'granted'
+    const allowed = choice === null || choice === 'granted'
     window[disableKey] = !allowed
     if (status) {
-      status.textContent = allowed ? 'Analytics is allowed.' : 'Analytics is off.'
+      status.textContent = allowed ? 'Analytics is on.' : 'Analytics is off.'
     }
     if (!settings && allowed) startTag()
   }

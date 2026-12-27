@@ -44,16 +44,10 @@ function visit(store = new Map(), { origin = 'https://redt7ger.com', settings = 
   return { window, clicks, tags, cookies, controls, status, listeners, localStorage }
 }
 
-test('shows no prompt and loads the RED T7GER tag only after opt-in from the privacy page', () => {
+test('loads the RED T7GER tag on a first visit without a popup or a saved choice', () => {
   const store = new Map()
-  assert.deepEqual(visit(store).tags, [])
-
-  const privacy = visit(store, { settings: true })
-  assert.equal(privacy.controls.hidden, false)
-  privacy.clicks.granted()
-  assert.deepEqual(privacy.tags, [])
-
   const page = visit(store)
+  assert.equal(store.has(key), false)
   assert.deepEqual(page.tags, ['https://www.googletagmanager.com/gtag/js?id=G-NFK5805491'])
   const [, stream, options] = page.window.dataLayer.find(([command]) => command === 'config')
   assert.equal(stream, 'G-NFK5805491')
@@ -62,16 +56,21 @@ test('shows no prompt and loads the RED T7GER tag only after opt-in from the pri
   assert.equal(options.allow_ad_personalization_signals, false)
 })
 
-test('remembers a decline without loading Google Analytics', () => {
-  const store = new Map()
-  const privacy = visit(store, { settings: true })
-  privacy.clicks.denied()
-  assert.equal(privacy.status.textContent, 'Analytics is off.')
+test('honors a saved opt-out until analytics is re-enabled in privacy settings', () => {
+  const store = new Map([[key, 'denied']])
   assert.deepEqual(visit(store).tags, [])
+
+  const privacy = visit(store, { settings: true })
+  assert.equal(privacy.controls.hidden, false)
+  assert.equal(privacy.status.textContent, 'Analytics is off.')
+  privacy.clicks.granted()
+  assert.equal(privacy.status.textContent, 'Analytics is on.')
+  assert.deepEqual(privacy.tags, [])
+  assert.equal(visit(store).tags.length, 1)
 })
 
 test('revoking on the privacy page clears cookies and disables an open page', () => {
-  const store = new Map([[key, 'granted']])
+  const store = new Map()
   const page = visit(store)
   const privacy = visit(store, { settings: true })
   privacy.clicks.denied()
@@ -86,7 +85,7 @@ test('revoking on the privacy page clears cookies and disables an open page', ()
   assert.deepEqual(visit(store).tags, [])
 })
 
-test('does not load the tag in a preview build even with opt-in', () => {
-  const page = visit(new Map([[key, 'granted']]), { origin: 'http://localhost:4173' })
+test('does not load the tag in a preview build', () => {
+  const page = visit(new Map(), { origin: 'http://localhost:4173' })
   assert.deepEqual(page.tags, [])
 })

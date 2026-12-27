@@ -14,7 +14,7 @@ try {
   assert.ok(section, 'Music Videos section must render')
   assert.match(html, /href="#videos"[^>]*>Videos<\/a>/, 'Navigation must link to videos')
   const links = [...section.matchAll(/href="https:\/\/www.youtube.com\/watch\?v=([\w-]{11})"/g)].map(m => m[1])
-  const expected = ['a9X2L1T27-4', 'ZY8kNFaSf4k', '21_8bsjtWcY', '4vUZF-lCUlM', 'Vn0Ax-YNh18', 'qEDSVS_iCUw', 'rwaaFwTluLU', 'XwZbFAs7vD0']
+  const expected = ['ZY8kNFaSf4k', '21_8bsjtWcY', '4vUZF-lCUlM', 'Vn0Ax-YNh18', 'qEDSVS_iCUw', 'a9X2L1T27-4', 'rwaaFwTluLU', 'XwZbFAs7vD0']
   assert.deepEqual(links, expected, 'Each verified music video must appear exactly once, in order')
   assert.match(section, /In Your Town/)
   assert.match(section, /Ghost In Tha System/)

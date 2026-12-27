@@ -15,7 +15,6 @@ function visit(store = new Map(), { origin = 'https://redt7ger.com', settings = 
   const status = {}
   const controls = {
     hidden: true,
-    setAttribute() {},
     querySelector: () => status,
     querySelectorAll: () => ['granted', 'denied'].map((value) => ({
       dataset: { analyticsChoice: value },
@@ -30,10 +29,12 @@ function visit(store = new Map(), { origin = 'https://redt7ger.com', settings = 
     setItem: (name, value) => store.set(name, value),
   }
   const document = {
-    body: { append() {} },
     head: { append: (tag) => tags.push(tag.src) },
     querySelector: () => settings ? controls : null,
-    createElement: (name) => name === 'aside' ? controls : { addEventListener() {} },
+    createElement: (name) => {
+      assert.equal(name, 'script', 'Analytics must not insert a consent prompt')
+      return { addEventListener() {} }
+    },
     referrer: 'https://example.com/private?token=not-shared',
     set cookie(value) { cookies.push(value) },
   }
@@ -43,31 +44,30 @@ function visit(store = new Map(), { origin = 'https://redt7ger.com', settings = 
   return { window, clicks, tags, cookies, controls, status, listeners, localStorage }
 }
 
-test('loads the RED T7GER tag only after opt-in and omits full URLs', () => {
+test('shows no prompt and loads the RED T7GER tag only after opt-in from the privacy page', () => {
   const store = new Map()
-  const page = visit(store)
-  assert.equal(page.controls.hidden, false)
-  assert.deepEqual(page.tags, [])
+  assert.deepEqual(visit(store).tags, [])
 
-  page.clicks.granted()
-  assert.equal(page.controls.hidden, true)
+  const privacy = visit(store, { settings: true })
+  assert.equal(privacy.controls.hidden, false)
+  privacy.clicks.granted()
+  assert.deepEqual(privacy.tags, [])
+
+  const page = visit(store)
   assert.deepEqual(page.tags, ['https://www.googletagmanager.com/gtag/js?id=G-NFK5805491'])
   const [, stream, options] = page.window.dataLayer.find(([command]) => command === 'config')
   assert.equal(stream, 'G-NFK5805491')
   assert.equal(options.page_location, 'https://redt7ger.com/history/b-totty/')
   assert.equal(options.page_referrer, 'https://example.com')
   assert.equal(options.allow_ad_personalization_signals, false)
-  assert.deepEqual(visit(store).tags, page.tags)
 })
 
 test('remembers a decline without loading Google Analytics', () => {
   const store = new Map()
-  const page = visit(store)
-  page.clicks.denied()
-  assert.deepEqual(page.tags, [])
-  const later = visit(store)
-  assert.equal(later.controls.hidden, true)
-  assert.deepEqual(later.tags, [])
+  const privacy = visit(store, { settings: true })
+  privacy.clicks.denied()
+  assert.equal(privacy.status.textContent, 'Analytics is off.')
+  assert.deepEqual(visit(store).tags, [])
 })
 
 test('revoking on the privacy page clears cookies and disables an open page', () => {

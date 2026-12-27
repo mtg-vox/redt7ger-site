@@ -6,22 +6,9 @@
   if (!['https://redt7ger.com', 'https://www.redt7ger.com'].includes(location.origin)) return
 
   const settings = document.querySelector('[data-analytics-settings]')
-  const controls = settings || document.createElement('aside')
+  const status = settings?.querySelector('[role="status"]')
 
-  if (!settings) {
-    controls.className = 'analytics-controls analytics-prompt'
-    controls.hidden = true
-    controls.setAttribute('aria-label', 'Optional analytics')
-    controls.innerHTML = `
-      <p>Allow Google Analytics to measure visits? <a href="/privacy.html#analytics">Privacy details</a></p>
-      <button type="button" data-analytics-choice="granted">Allow analytics</button>
-      <button type="button" data-analytics-choice="denied">Decline analytics</button>
-      <p role="status"></p>
-    `
-    document.body.append(controls)
-  }
-
-  const status = controls.querySelector('[role="status"]')
+  if (settings) settings.hidden = false
   let tagStarted = false
 
   function startTag() {
@@ -54,23 +41,21 @@
   function applyPreference(choice) {
     const allowed = choice === 'granted'
     window[disableKey] = !allowed
-    if (settings) {
-      controls.hidden = false
+    if (status) {
       status.textContent = allowed ? 'Analytics is allowed.' : 'Analytics is off.'
-    } else {
-      controls.hidden = allowed || choice === 'denied'
-      if (allowed) startTag()
     }
+    if (!settings && allowed) startTag()
   }
 
   function showStorageError(error) {
     window[disableKey] = true
-    controls.hidden = false
-    status.textContent = 'Analytics is off on this page. Your browser could not save or read your preference.'
+    if (status) {
+      status.textContent = 'Analytics is off on this page. Your browser could not save or read your preference.'
+    }
     console.warn('Unable to access the analytics preference.', error)
   }
 
-  for (const button of controls.querySelectorAll('[data-analytics-choice]')) {
+  for (const button of settings?.querySelectorAll('[data-analytics-choice]') ?? []) {
     button.addEventListener('click', () => {
       const choice = button.dataset.analyticsChoice
       if (choice === 'denied') {

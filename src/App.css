@@ -205,6 +205,16 @@ h3 {
   gap: 14px;
 }
 
+.hero-actions {
+  align-items: flex-start;
+}
+
+.hero-secondary-actions {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -1257,6 +1267,7 @@ h3 {
   }
 
   .hero-actions,
+  .hero-secondary-actions,
   .booking-actions {
     flex-direction: column;
     width: 100%;

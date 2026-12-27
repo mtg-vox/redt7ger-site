@@ -472,10 +472,16 @@ function App() {
                 <SiSpotify size={18} aria-hidden="true" />
                 Listen on Spotify
               </ExternalButton>
-              <ExternalButton href={links.instagram} variant="secondary">
-                <SiInstagram size={18} aria-hidden="true" />
-                Follow on Instagram
-              </ExternalButton>
+              <div className="hero-secondary-actions">
+                <ExternalButton href={links.instagram} variant="secondary">
+                  <SiInstagram size={18} aria-hidden="true" />
+                  Follow on Instagram
+                </ExternalButton>
+                <ExternalButton href={links.etsy} variant="secondary">
+                  <ShoppingBag size={18} aria-hidden="true" />
+                  Buy Merch
+                </ExternalButton>
+              </div>
             </div>
           </div>
 

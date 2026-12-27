@@ -20,6 +20,7 @@ import {
 } from 'react-icons/si'
 import './App.css'
 import merchData from './merch.generated.json'
+import musicVideos from './music-videos.json'
 
 const links = {
   spotify: 'https://open.spotify.com/artist/7hrPBz3dtDMzxZSujLTDSD',
@@ -434,6 +435,7 @@ function App() {
         </a>
         <nav className="nav-links" aria-label="Primary navigation">
           <a href="#music">Music</a>
+          <a href="#videos">Videos</a>
           <a href="#signal">Signal</a>
           <a href="#merch">Merch</a>
           <a href="#press">Press</a>
@@ -602,6 +604,49 @@ function App() {
                 <span>{label}</span>
               </a>
             ))}
+          </div>
+        </section>
+
+        <section className="section videos-section" id="videos" aria-labelledby="videos-heading">
+          <div className="section-heading">
+            <p className="eyebrow">Music Videos</p>
+            <h2 id="videos-heading">Turn the sound into a scene.</h2>
+            <p>Watch RED T7GER music videos, then go back to the B. Totty era. Choose a video to watch on YouTube.</p>
+          </div>
+          <div className="video-grid">
+            {musicVideos.map((video, index) => (
+              <a
+                className={`video-card${index < 2 ? ' video-card-featured' : ''}`}
+                href={`https://www.youtube.com/watch?v=${video.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                key={video.id}
+                aria-label={`Watch ${video.title} on YouTube (opens in a new tab)`}
+              >
+                <div className="video-media">
+                  <BrandImage
+                    src={`/videos/${video.id}.jpg`}
+                    alt={`${video.title} music video thumbnail`}
+                    className="video-thumbnail"
+                    fallbackLabel={video.title}
+                    width={480}
+                    height={360}
+                  />
+                  <span className="video-play" aria-hidden="true"><SiYoutube size={32} /></span>
+                  <span className="video-duration">{video.duration}</span>
+                </div>
+                <div className="video-copy">
+                  <span className="video-kicker">{video.label}</span>
+                  <h3>{video.title}</h3>
+                  <span className="video-watch">Watch on YouTube <ArrowUpRight size={17} aria-hidden="true" /></span>
+                </div>
+              </a>
+            ))}
+          </div>
+          <div className="video-channel-link">
+            <ExternalButton href="https://www.youtube.com/playlist?list=PLPB1aJ1lCqhREVgbWipgVx98l4FMcDm1F" variant="secondary">
+              <SiYoutube size={20} aria-hidden="true" /> Browse the music video playlist
+            </ExternalButton>
           </div>
         </section>
 

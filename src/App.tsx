@@ -412,7 +412,7 @@ function App() {
         <nav id="sections" data-open={open} onClick={() => setOpen(false)} className="nav-links" aria-label="Primary navigation">
           <a href="#music">Music</a>
           <a href="#videos">Videos</a>
-          <a href="/live/">Live</a>
+          <a href="#live">Live</a>
           <a href="#signal">About</a>
           <a href="#merch">Merch</a>
           <a href="#press">Press</a>

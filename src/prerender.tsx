@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
+import { renderToString } from 'react-dom/server'
 import App from './App.tsx'
 
 // Build-time only. vite-prerender-plugin calls this to produce the static HTML
@@ -7,7 +7,7 @@ import App from './App.tsx'
 // (OAI-SearchBot, PerplexityBot, ClaudeBot, most retrieval bots) still receive
 // the full RED T7GER bio, discography and platform links.
 export async function prerender() {
-  const html = renderToStaticMarkup(
+  const html = renderToString(
     <StrictMode>
       <App />
     </StrictMode>,

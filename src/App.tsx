@@ -2,10 +2,7 @@ import { useState, type ReactNode, type SyntheticEvent } from 'react'
 import {
   ArrowUpRight,
   ExternalLink,
-  Flame,
-  Mic2,
   ShoppingBag,
-  Zap,
 } from 'lucide-react'
 import {
   SiSpotify,
@@ -73,29 +70,10 @@ const platformLinks = [
   { label: 'ReverbNation', href: links.reverbnation, icon: SiReverbnation, brand: '#E43526' },
 ]
 
-const soundPillars = [
-  {
-    icon: Mic2,
-    title: 'Technical Rap Core',
-    body: 'Precision verses, confrontational hooks, and a delivery built for tension instead of background noise.',
-  },
-  {
-    icon: Flame,
-    title: 'Rap-Metal Weight',
-    body: 'Distorted guitars, nu-metal-influenced grooves, and a dark stage presence built for fans of Limp Bizkit, Tech N9ne, and ICP.',
-  },
-  {
-    icon: Zap,
-    title: 'Underground Pressure',
-    body: 'Heavy low end, aggressive energy, and a no-fluff underground artist lens — built for the mosh, not the playlist.',
-  },
-]
-
 const featuredRelease = {
   title: 'Ghost In Tha System',
-  type: 'New Single — Out Now',
+  type: 'Single',
   year: 'October 16, 2026',
-  copy: 'Dark rap-rock with hard guitars, underground hip-hop energy, and a digital edge. The latest RED T7GER single is out now.',
   cover: brand.ghostInThaSystem,
   href: links.ghostInThaSystemSpotify,
   spotifyHref: links.ghostInThaSystemSpotify,
@@ -107,7 +85,6 @@ const catalog = [
     title: 'Neon Lights',
     type: 'Single',
     year: '2026',
-    copy: 'Cinematic rap-rock with police-light tension, cyberpunk edge, and a hook built for the late-night drive.',
     cover: brand.neonLights,
     href: links.neonLightsSpotify,
   },
@@ -115,7 +92,6 @@ const catalog = [
     title: 'DIRTY F7CK',
     type: 'Single',
     year: '2026',
-    copy: 'Serial killer crime drama with a sexy twist. Dark trap-rock with heavy hooks for when your girl is in her freak mode.',
     cover: brand.dirtyF7ck,
     href: links.dirtyF7ckSpotify,
   },
@@ -123,7 +99,6 @@ const catalog = [
     title: 'Magic Trick',
     type: 'Single',
     year: '2026',
-    copy: 'The fury of rap rock aggression with high rock energy inspired by horror films and Vegas magic tricks.',
     cover: brand.magicTrick,
     href: links.magicTrick,
   },
@@ -131,7 +106,6 @@ const catalog = [
     title: 'Do Something',
     type: 'Single',
     year: '2026',
-    copy: "Smooth melodic yet hard classic Limp Bizkit type bounce to get your party going. Rock Rap energy when it's time to turn it up and DO SOMETHING!",
     cover: brand.doSomething,
     href: links.doSomethingSpotify,
   },
@@ -139,7 +113,6 @@ const catalog = [
     title: 'Your Ex GF',
     type: 'Single',
     year: '2026',
-    copy: 'Sharp-tongued and sardonic, with the rap-rock swagger the project was built on.',
     cover: brand.yourExGf,
     href: links.yourExGfSpotify,
   },
@@ -147,7 +120,6 @@ const catalog = [
     title: 'To My Haters',
     type: 'Single',
     year: '2025',
-    copy: 'If you have haters then you know. This is a punch in the mouth to all those haters out there.',
     cover: brand.toMyHaters,
     href: links.toMyHatersSpotify,
   },
@@ -155,7 +127,6 @@ const catalog = [
     title: 'In Your Town',
     type: 'Single',
     year: '2025',
-    copy: 'Dark club banger to get your alt-culture underground party going. Light it up to this one.',
     cover: brand.inYourTown,
     href: links.inYourTownSpotify,
   },
@@ -164,7 +135,7 @@ const catalog = [
 const shoeDrop = {
   title: 'RED T7GER 77 Sneakers',
   kicker: 'Limited Edition Concept',
-  copy: 'A hard red-and-black footwear concept built around the tiger mark, 77 badge, and streetwear edge of the RED T7GER visual world.',
+  copy: 'A red and black sneaker design with the tiger logo. Concept only, not for sale.',
   image: '/merch/red-t7ger-77-sneakers.jpg',
   href: links.etsy,
 }
@@ -417,10 +388,13 @@ function BrandImage({
 }
 
 function App() {
+  const [query, setQuery] = useState('')
+  const [open, setOpen] = useState(false)
+  const songs = [featuredRelease, ...catalog].filter(song => song.title.toLowerCase().includes(query.trim().toLowerCase()))
   return (
     <div className="site-shell">
       <header className="topbar">
-        <a className="brand-mark" href="#home" aria-label="RED T7GER home">
+        <a className="brand-mark" href="#home" onClick={() => setOpen(false)} aria-label="RED T7GER home">
           <BrandImage
             src={brand.tigerIcon}
             alt="RED T7GER tiger logo"
@@ -433,10 +407,11 @@ function App() {
             <span>T7GER</span>
           </span>
         </a>
-        <nav className="nav-links" aria-label="Primary navigation">
+        <button className="menu" aria-expanded={open} aria-controls="sections" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
+        <nav id="sections" data-open={open} onClick={() => setOpen(false)} className="nav-links" aria-label="Primary navigation">
           <a href="#music">Music</a>
           <a href="#videos">Videos</a>
-          <a href="#signal">Signal</a>
+          <a href="#signal">About</a>
           <a href="#merch">Merch</a>
           <a href="#press">Press</a>
           <a href="#contact">Booking</a>
@@ -450,130 +425,34 @@ function App() {
       <main>
         <section className="hero-section" id="home">
           <div className="hero-backdrop" aria-hidden="true">
-            <BrandImage
-              src={brand.portraitWide}
-              alt=""
-              className="hero-portrait"
-              loading="eager"
-              fetchPriority="high"
-            />
+            <BrandImage src={brand.portraitWide} alt="" className="hero-portrait" loading="eager" fetchPriority="high" />
             <div className="hero-overlay" />
-            <div className="stage-lines" />
           </div>
-
           <div className="hero-content">
-            <p className="eyebrow">Formerly B. Totty</p>
+            <p className="eyebrow">Miami, FL · Rap Rock</p>
             <h1>RED T7GER</h1>
-            <p className="hero-copy">
-              RED T7GER is a Miami-based rap-rock artist blending aggressive hip-hop, nu-metal energy, and cyberpunk-inspired themes. Influenced by Tech N9ne, Limp Bizkit, and futuristic sci-fi, his music combines rapid-fire vocals, heavy emotion, and cinematic storytelling.
-            </p>
-            <div className="hero-actions" aria-label="Primary actions">
-              <ExternalButton href={links.spotify}>
-                <SiSpotify size={18} aria-hidden="true" />
-                Listen on Spotify
-              </ExternalButton>
-              <div className="hero-secondary-actions">
-                <ExternalButton href={links.instagram} variant="secondary">
-                  <SiInstagram size={18} aria-hidden="true" />
-                  Follow on Instagram
-                </ExternalButton>
-                <ExternalButton href={links.etsy} variant="secondary">
-                  <ShoppingBag size={18} aria-hidden="true" />
-                  Buy Merch
-                </ExternalButton>
-              </div>
-            </div>
-          </div>
-
-          <div className="hero-release" aria-label="Latest release">
-            <BrandImage
-              src={featuredRelease.cover}
-              alt={`${featuredRelease.title} single cover art by RED T7GER`}
-              className="hero-release-art"
-              fallbackLabel={featuredRelease.title.toUpperCase()}
-            />
-            <div>
-              <span>{featuredRelease.type} · {featuredRelease.year}</span>
-              <strong>
-                <a className="release-title-link" href={featuredRelease.spotifyHref} target="_blank" rel="noopener noreferrer">
-                  {featuredRelease.title}
-                </a>
-              </strong>
-              <a href={featuredRelease.href} target="_blank" rel="noopener noreferrer">
-                Listen to {featuredRelease.title} <ExternalLink size={15} aria-hidden="true" />
+            <div className="single">
+              <a href={featuredRelease.spotifyHref} target="_blank" rel="noopener noreferrer">
+                <BrandImage src={featuredRelease.cover} alt={`Listen to ${featuredRelease.title} on Spotify`} className="single-art" loading="eager" />
               </a>
+              <div><span>Latest single</span><h2>{featuredRelease.title}</h2></div>
             </div>
+            <div className="hero-actions">
+              <ExternalButton href={featuredRelease.spotifyHref}><SiSpotify size={18} /> Spotify</ExternalButton>
+              <ExternalButton href={featuredRelease.appleHref} variant="secondary"><SiApplemusic size={18} /> Apple Music</ExternalButton>
+            </div>
+            <div className="quick"><a href="#videos">Watch videos</a><a href={links.instagram} target="_blank" rel="noopener noreferrer">Instagram</a><a href={links.etsy} target="_blank" rel="noopener noreferrer">Merch</a></div>
           </div>
         </section>
 
-        <div className="ticker-strip" aria-hidden="true">
-          <div className="ticker-track">
-            <div className="ticker-group">
-              <span>Rap Rock</span>
-              <span>Rap Metal</span>
-              <span>Nu-Metal Influence</span>
-              <span>Dark Hip-Hop</span>
-              <span>RED T7GER</span>
-              <span>Rap Rock</span>
-              <span>Rap Metal</span>
-              <span>Nu-Metal Influence</span>
-              <span>Dark Hip-Hop</span>
-              <span>RED T7GER</span>
-            </div>
-            <div className="ticker-group" aria-hidden="true">
-              <span>Rap Rock</span>
-              <span>Rap Metal</span>
-              <span>Nu-Metal Influence</span>
-              <span>Dark Hip-Hop</span>
-              <span>RED T7GER</span>
-              <span>Rap Rock</span>
-              <span>Rap Metal</span>
-              <span>Nu-Metal Influence</span>
-              <span>Dark Hip-Hop</span>
-              <span>RED T7GER</span>
-            </div>
-          </div>
-        </div>
-
         <section className="section music-section" id="music">
-          <div className="section-heading">
-            <p className="eyebrow">Music</p>
-            <h2>The hard edge is the point.</h2>
-            <p>
-              RED T7GER sits in the pressure zone between technical rap, rap-rock, and nu-metal-influenced rap-metal aggression.
-            </p>
+          <div className="section-heading catalog-head">
+            <h2>Music</h2>
+            <input type="search" placeholder="Find a song" aria-label="Find a song" value={query} onChange={event => setQuery(event.target.value)} />
           </div>
-
-          <article className="release-feature">
-            <BrandImage
-              src={featuredRelease.cover}
-              alt={`${featuredRelease.title} single cover art by RED T7GER`}
-              className="release-feature-art"
-              fallbackLabel={featuredRelease.title.toUpperCase()}
-            />
-            <div className="release-feature-copy">
-              <span className="badge">{featuredRelease.type} · {featuredRelease.year}</span>
-              <h3>
-                <a className="release-title-link" href={featuredRelease.spotifyHref} target="_blank" rel="noopener noreferrer">
-                  {featuredRelease.title}
-                </a>
-              </h3>
-              <p>{featuredRelease.copy}</p>
-              <div className="release-feature-actions">
-                <ExternalButton href={featuredRelease.spotifyHref}>
-                  <SiSpotify size={18} aria-hidden="true" />
-                  Listen on Spotify
-                </ExternalButton>
-                <ExternalButton href={featuredRelease.appleHref} variant="secondary">
-                  <SiApplemusic size={18} aria-hidden="true" />
-                  Apple Music
-                </ExternalButton>
-              </div>
-            </div>
-          </article>
-
+          {!songs.length && <p role="status">No matching songs. <button onClick={() => setQuery('')}>Show all songs</button></p>}
           <div className="release-grid">
-            {catalog.map((release) => (
+            {songs.map((release) => (
               <article className="release-card" key={release.title}>
                 <BrandImage
                   src={release.cover}
@@ -588,9 +467,8 @@ function App() {
                       {release.title}
                     </a>
                   </h3>
-                  <p>{release.copy}</p>
-                  <a href={release.href} target="_blank" rel="noopener noreferrer">
-                    Listen to {release.title} <ArrowUpRight size={17} aria-hidden="true" />
+                  <a href={release.href} aria-label={`Listen to ${release.title} on Spotify`} target="_blank" rel="noopener noreferrer">
+                    Spotify <ArrowUpRight size={17} aria-hidden="true" />
                   </a>
                 </div>
               </article>
@@ -615,9 +493,7 @@ function App() {
 
         <section className="section videos-section" id="videos" aria-labelledby="videos-heading">
           <div className="section-heading">
-            <p className="eyebrow">Music Videos</p>
-            <h2 id="videos-heading">Turn the sound into a scene.</h2>
-            <p>Watch RED T7GER music videos, then go back to the B. Totty era. Choose a video to watch on YouTube.</p>
+            <h2 id="videos-heading">Music videos</h2>
           </div>
           <div className="video-grid">
             {musicVideos.map((video, index) => (
@@ -656,29 +532,12 @@ function App() {
           </div>
         </section>
 
-        <section className="section signal-section" id="signal">
-          <div className="section-heading compact">
-            <p className="eyebrow">Signal</p>
-            <h2>Built for impact, not background.</h2>
-          </div>
-          <div className="pillar-grid">
-            {soundPillars.map(({ icon: Icon, title, body }) => (
-              <article className="pillar-card" key={title}>
-                <Icon size={24} aria-hidden="true" />
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="visual-section" aria-label="Visual world">
+        <section className="visual-section" id="signal">
           <div className="visual-copy">
-            <p className="eyebrow">Visual World</p>
-            <h2>Black glass. Red light. No soft center.</h2>
-            <p>
-              Hard-shadow cinematic, painted-face theatrical, tiger-mark unmistakable. Every visual is built to carry the same energy as the music.
-            </p>
+            <h2>About RED T7GER</h2>
+            <p>I’m a rapper based in Miami. I used to put out music as B. Totty.</p>
+            <p>Tech N9ne and Limp Bizkit are two of my influences. I like rapping fast over heavy guitars, and sometimes a sci-fi or horror movie gives me an idea for a song.</p>
+            <a href="/history/b-totty/">More about B. Totty →</a>
           </div>
           <div className="visual-stack">
             <BrandImage
@@ -698,13 +557,8 @@ function App() {
 
         <section className="section merch-section" id="merch">
           <div className="section-heading">
-            <p className="eyebrow">Merch</p>
-            <h2>Wear the brand. Carry the mark.</h2>
-            <p>
-              Apparel, prints, and limited drops from the official RED T7GER shop on Etsy.
-            </p>
+            <h2>Merch</h2>
           </div>
-
           <article className="merch-spotlight">
             <a className="merch-spotlight-media" href={shoeDrop.href} target="_blank" rel="noopener noreferrer">
               <BrandImage
@@ -758,11 +612,8 @@ function App() {
 
         <section className="section press-section" id="press">
           <div className="section-heading">
-            <p className="eyebrow">Press And Legacy</p>
-            <h2>Same artist. Darker chapter.</h2>
-            <p>
-              RED T7GER is the current artist identity of the rapper formerly known as B. Totty, carrying forward the live-performance and lyrical history into a heavier lane.
-            </p>
+            <h2>Press</h2>
+            <p>Interviews and coverage from my B. Totty days.</p>
           </div>
           <div className="press-list">
             {pressLinks.map((item) => (
@@ -787,11 +638,8 @@ function App() {
 
         <section className="booking-section" id="contact">
           <div className="booking-copy">
-            <p className="eyebrow">Booking / Press / Sync</p>
-            <h2>Bring the dark energy into the room.</h2>
-            <p>
-              Shows, interviews, collaborations, licensing, and merch wholesale — drop a message and it lands in the RED T7GER inbox directly.
-            </p>
+            <h2>Booking & contact</h2>
+            <p>Get in touch about shows, interviews, collaborations, licensing or wholesale merch.</p>
             <div className="booking-actions">
               <ExternalButton href={links.instagram} variant="secondary">
                 <SiInstagram size={18} aria-hidden="true" />
@@ -806,7 +654,7 @@ function App() {
       <footer className="footer">
         <div>
           <strong>RED T7GER</strong>
-          <span>Dark rap-rock with nu-metal influence.</span>
+          <span>Miami, FL</span>
           <span className="footer-fineprint">
             RED T7GER is an artist brand operated by Totty Music.
           </span>

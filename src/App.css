@@ -205,16 +205,6 @@ h3 {
   gap: 14px;
 }
 
-.hero-actions {
-  align-items: flex-start;
-}
-
-.hero-secondary-actions {
-  display: flex;
-  flex-direction: column;
-  gap: inherit;
-}
-
 .button {
   display: inline-flex;
   align-items: center;
@@ -1267,7 +1257,6 @@ h3 {
   }
 
   .hero-actions,
-  .hero-secondary-actions,
   .booking-actions {
     flex-direction: column;
     width: 100%;
@@ -1543,3 +1532,75 @@ h3 {
     justify-content: center;
   }
 }
+/* Release-led homepage */
+body { background:#080809 }
+body::before { display:none }
+section[id] { scroll-margin-top:74px }
+.menu { display:none }
+.hero-section { display:block; padding:clamp(154px,14vw,228px) max(34px,calc(50% - 566px)) clamp(70px,8vw,140px); background:black; border-bottom:1px solid #74202a }
+.hero-backdrop { top:70px; left:36%; background:black }
+.hero-portrait { object-position:42% 0 }
+.hero-overlay { background:linear-gradient(90deg,black,transparent 35%),linear-gradient(0deg,#080809,transparent 20%) }
+h1 { font-size:clamp(54px,7.25vw,110px); font-weight:900; letter-spacing:-.045em }
+.eyebrow,.single span { letter-spacing:.14em; font-weight:700; font-size:12px; text-transform:uppercase }
+.single { display:flex; align-items:center; gap:18px; margin:34px 0 24px }
+.single-art { display:block; width:96px; border-radius:4px }
+.single span { color:var(--muted) }
+.single h2 { margin:6px 0 0; font-size:clamp(23px,2.2vw,36px) }
+.quick { display:flex; gap:24px; margin-top:12px }
+.quick a,.nav-links a { display:flex; min-height:44px; align-items:center; font-size:14px; color:#ddd3ca; text-decoration:none }
+.quick a:hover,.visual-copy a { color:var(--amber) }
+.section,.visual-section { max-width:1200px; padding-block:56px; border-bottom:1px solid var(--line) }
+.section-heading { max-width:none; margin-bottom:26px }
+.section-heading h2 { margin:0; letter-spacing:-.035em }
+.section-heading p { margin:12px 0 0 }
+.catalog-head { display:flex; align-items:center; justify-content:space-between; gap:16px }
+.catalog-head input,.menu,.music-section button { background:#141416; border:1px solid #494549; color:white; border-radius:6px; padding:10px 14px; font:inherit; min-height:44px; min-width:0 }
+.catalog-head input::placeholder { color:#beb7b3 }
+.release-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px 20px }
+.release-card { display:block; min-height:0; background:none; border:none; border-radius:0; position:relative }
+.release-card-art { display:block; width:100%; border-radius:6px; max-width:none }
+.release-copy { text-align:left; align-items:start; padding:14px 0 0 }
+.release-copy span { display:none }
+.release-copy h3 { font-size:20px; margin:0; line-height:1.25 }
+.release-copy a { margin:5px 0 0; font-size:14px }
+.release-copy h3 .release-title-link { font-size:inherit; color:var(--text) }
+.release-title-link::after { content:''; position:absolute; inset:0 }
+.release-card:hover h3 a { color:var(--amber) }
+.release-card:focus-within { outline:2px solid var(--amber); outline-offset:4px }
+.booking-section { margin-top:48px }
+@media (max-width:1060px) {
+ .topbar { grid-template-columns:1fr auto auto; gap:10px }
+ .menu { display:block; grid-column:3; grid-row:1; font-size:14px; cursor:pointer }
+ .listen-link { grid-column:2; grid-row:1; min-height:44px }
+ .nav-links[data-open=true] { display:grid; position:absolute; top:100%; width:100%; grid-template-columns:1fr 1fr; gap:4px; background:#0e0e10; padding:12px 18px; border-bottom:1px solid var(--line) }
+ .nav-links a { justify-content:center }
+ .hero-section { padding-inline:28px }
+ .release-grid { gap:22px 14px }
+}
+@media (max-width:760px) {
+ .hero-section { padding:clamp(295px,85vw,425px) 16px 24px }
+ .hero-backdrop { inset:64px 0 auto; height:clamp(265px,82vw,430px) }
+ .hero-overlay { background:linear-gradient(0deg,black,transparent 38%) }
+ .hero-portrait { object-position:45% top }
+ h1 { font-size:clamp(42px,14vw,76px); margin-bottom:0 }
+ .single { gap:14px; margin:24px auto 18px; text-align:left; justify-content:center }
+ .single-art { width:70px }
+ .single h2 { font-size:clamp(19px,5.4vw,26px) }
+ .hero-actions { flex-direction:row; flex-wrap:nowrap; gap:10px }
+ .hero-actions .button { width:auto; flex:1; max-width:200px; padding:10px 4px; font-size:14px; gap:6px }
+ .hero-actions svg:last-child { display:none }
+ .quick { justify-content:center; gap:18px; margin-top:4px }
+ .section,.visual-section { padding:38px 16px }
+ .section-heading,.visual-copy { text-align:left }
+ .catalog-head input { width:52% }
+ .release-grid,.platform-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .release-copy h3 { font-size:17px }
+ .platform-grid a { padding:8px 2px; font-size:13px; gap:5px; min-height:48px }
+ .visual-stack { grid-template-columns:1fr 1fr }
+ .press-item { grid-template-columns:72px 1fr auto; text-align:left; gap:12px; padding:12px; justify-items:start }
+ .press-thumb { width:72px; height:68px }
+ .press-text strong { font-size:15px }
+}
+@media (max-width:360px) { .brand-mark { gap:5px } .menu { padding:8px } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }

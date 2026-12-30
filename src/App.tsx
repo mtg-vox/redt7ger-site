@@ -16,6 +16,7 @@ import {
   SiReverbnation,
 } from 'react-icons/si'
 import './App.css'
+import './gigs.css'
 import merchData from './merch.generated.json'
 import musicVideos from './music-videos.json'
 
@@ -411,6 +412,7 @@ function App() {
         <nav id="sections" data-open={open} onClick={() => setOpen(false)} className="nav-links" aria-label="Primary navigation">
           <a href="#music">Music</a>
           <a href="#videos">Videos</a>
+          <a href="/live/">Live</a>
           <a href="#signal">About</a>
           <a href="#merch">Merch</a>
           <a href="#press">Press</a>
@@ -532,6 +534,18 @@ function App() {
           </div>
         </section>
 
+        <section className="section" id="live" aria-labelledby="live-title">
+          <div className="section-heading"><h2 id="live-title">Live</h2></div>
+          <div className="gig-pair">
+          {[
+            ['dQQHCqoBqwQ','March 11, 2025','Dark Underground Rapper','Live set','12:56'],
+            ['k7kYjqeayRo','October 2015','Lincoln Theatre','Raleigh, NC · Red Hat · 1,300 attendees','3:15']
+          ].map(([id,date,title,caption,duration]) => <a key={id} className="gig" href={'https://www.youtube.com/watch?v='+id} target="_blank" rel="noopener noreferrer">
+            <div><img src={'/videos/'+id+'.jpg'} width="1280" height="720" alt=""/><span><SiYoutube size={24}/> {duration}</span></div>
+            <small>{date}</small><h3>{title} ↗</h3><p>{caption}</p>
+          </a>)}
+          </div><a className="gig-more" href="/live/">View performance history →</a>
+        </section>
         <section className="visual-section" id="signal">
           <div className="visual-copy">
             <h2>About RED T7GER</h2>

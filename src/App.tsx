@@ -417,6 +417,7 @@ function App() {
           <a href="#merch">Merch</a>
           <a href="#press">Press</a>
           <a href="#contact">Booking</a>
+          <a href="/epk/">EPK</a>
         </nav>
         <a className="listen-link" href={links.spotify} target="_blank" rel="noopener noreferrer">
           <SiSpotify size={18} aria-hidden="true" style={{ color: '#1DB954' }} />

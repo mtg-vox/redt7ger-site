@@ -544,7 +544,7 @@ function App() {
             <div><img src={'/videos/'+id+'.jpg'} width="1280" height="720" alt=""/><span><SiYoutube size={24}/> {duration}</span></div>
             <small>{date}</small><h3>{title} ↗</h3><p>{caption}</p>
           </a>)}
-          </div><a className="gig-more" href="/live/">View performance history →</a>
+          </div><div className="gig-links"><a className="gig-more" href="/live/">View performance history →</a><a className="gig-more" href="/epk/">Booking? View the EPK →</a></div>
         </section>
         <section className="visual-section" id="signal">
           <div className="visual-copy">
@@ -655,6 +655,7 @@ function App() {
             <h2>Booking & contact</h2>
             <p>Get in touch about shows, interviews, collaborations, licensing or wholesale merch.</p>
             <div className="booking-actions">
+              <a className="button button-primary" href="/epk/">View EPK</a>
               <ExternalButton href={links.instagram} variant="secondary">
                 <SiInstagram size={18} aria-hidden="true" />
                 DM on Instagram
@@ -676,7 +677,7 @@ function App() {
             © 2026 RED T7GER. All rights reserved. <a href="/privacy.html">Privacy & Terms</a>
           </span>
           <span className="footer-fineprint">
-            Formerly B. Totty. <a href="/history/b-totty/">Read the history &rarr;</a>
+            Formerly B. Totty. <a href="/history/b-totty/">Read the history &rarr;</a> · <a href="/epk/">EPK / Press kit</a>
           </span>
         </div>
           <div className="footer-links">

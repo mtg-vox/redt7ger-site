@@ -1,5 +1,7 @@
 # Music video thumbnail sources
 
+Ghost In Tha System now uses `P5uQgrrdOnQ`, the redone official music video supplied by Bryan. Title, channel and 2:00 duration verified on YouTube; its thumbnail uses the standard hqdefault source below. The original concept upload is no longer linked from the website.
+
 Live highlights: `dQQHCqoBqwQ` and `k7kYjqeayRo` use `https://i.ytimg.com/vi/{id}/maxresdefault.jpg`.
 
 Static YouTube thumbnail images only; no audio or video downloaded or embedded.
